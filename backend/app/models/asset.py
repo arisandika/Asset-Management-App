@@ -2,9 +2,10 @@ from datetime import datetime
 from decimal import Decimal
 
 from sqlalchemy import CHAR, Numeric, String, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
+from app.models.asset_catalog import AssetCategory, AssetType, AssetUnit
 from app.models.base import (
     TABLE_ARGS,
     created_at_column,
@@ -30,3 +31,8 @@ class Asset(Base):
     status: Mapped[str] = mapped_column(String(30), default="ACTIVE", nullable=False)
     created_at: Mapped[datetime] = created_at_column()
     updated_at: Mapped[datetime] = updated_at_column()
+
+    # Data katalog kecil -> eager join supaya tidak N+1 saat list
+    category: Mapped[AssetCategory] = relationship(lazy="joined")
+    asset_type: Mapped[AssetType] = relationship(lazy="joined")
+    unit: Mapped[AssetUnit | None] = relationship(lazy="joined")

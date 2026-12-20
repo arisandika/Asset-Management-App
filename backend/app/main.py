@@ -11,7 +11,6 @@ from app.core.database import get_db
 from app.core.exceptions import ServiceUnavailableError, register_exception_handlers
 from app.core.logging import setup_logging
 
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     setup_logging()
@@ -21,6 +20,16 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
 register_exception_handlers(app)
 
+from app.routes import auth as auth_routes
+app.include_router(auth_routes.router)
+
+from app.routes import catalog as catalog_routes
+app.include_router(auth_routes.router)
+app.include_router(catalog_routes.router)
+
+from app.routes import assets as asset_routes
+app.include_router(catalog_routes.router)
+app.include_router(asset_routes.router)
 
 @app.post("/api/health")
 def health(db: Session = Depends(get_db)):
