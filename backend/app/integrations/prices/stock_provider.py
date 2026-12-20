@@ -1,0 +1,1 @@
+"""Placeholder price provider adapter."""

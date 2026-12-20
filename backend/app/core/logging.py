@@ -1,0 +1,17 @@
+import logging
+import sys
+
+from app.core.config import settings
+
+
+def setup_logging() -> None:
+    level = logging.DEBUG if settings.app_env == "development" else logging.INFO
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
+        handlers=[logging.StreamHandler(sys.stdout)],
+        force=True,
+    )
+    # SQL log bisa memuat parameter sensitif, jadi dibatasi
+    logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
+    logging.getLogger("uvicorn.access").setLevel(logging.INFO)
